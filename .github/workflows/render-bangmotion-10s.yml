@@ -1,0 +1,53 @@
+name: Render Bang Motion 10s
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Video to render"
+        required: true
+        default: "vintage-steam-10s"
+        type: choice
+        options:
+          - vintage-steam-10s
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: bang-motion-vintage-10s
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: bang-motion-vintage-10s/package-lock.json
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Serve project
+        run: nohup python3 -m http.server 5178 --directory . > /tmp/http.log 2>&1 &
+
+      - name: Render frames
+        run: FPS=30 URL=http://127.0.0.1:5178/index.html?clean=1 OUT=frames node scripts/export-frames.mjs
+
+      - name: Encode MP4
+        run: ffmpeg -framerate 30 -i frames/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 16 vintage-steam-10s.mp4
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: vintage-steam-10s-video
+          path: bang-motion-vintage-10s/vintage-steam-10s.mp4
+          if-no-files-found: error
+          retention-days: 7
