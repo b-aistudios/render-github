@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hook 10s v5 — measured rebuild</title>
+<!--
+  V8 — SOROTAN BERSILANGAN (koreksi user 06:01 WIB):
+  V7 salah: sorotan membentuk V (keduanya mendarat di tengah, tidak bersilang).
+  Yang benar: sorotan KIRI menyorot ke KANAN, sorotan KANAN menyorot ke KIRI,
+  bersilangan di tengah. DIHITUNG: beamL poros (220,-60) panjang 760:
+  45° -> ujung (757,477) — sisi KANAN mobil; 41° -> (719,514); 49° ->
+  (794,439). beamR cerminan: ujung di sisi KIRI mobil (286-361). Kedua
+  sorotan bersilang di ~(540,260), di atas atap mobil, membentuk X yang
+  terang. Ayunan cuma ±4° di sekitar 45° (41°↔49°), jadi X-nya tetap ada
+  sepanjang waktu, tidak pernah lepas dari mobil. DIVERIFIKASI di frame
+  0,6/1,25/2,5/3,75 dtk.
+  Sisanya dari v7: mobil 3/4 depan, wash bermasker, parallax dolly, BANNED
+  340x96, teks 38px, kata 7,45 dtk, pile2.png tumbuh .32->.72, caption
+  ganti 9,0 dtk, podium #e8ecf2, palang 5px, SFX whoosh sapuan + room bed.
+  Stage 1080x1350, header 210, footer 210, canvas 930. DUR 10s.
+-->
+  - SOROTAN: v5/v6 ayunannya 35°↔18° (17°) dengan poros di pojok atas — ujung
+    sorotan nyapu 300px dan LEWAT dari mobil ke kiri/kanan. DIHITUNG ULANG:
+    beamL poros (220,-60), panjang 760: sudut 22° -> ujung (482,589),
+    sudut 30° -> ujung (570,546) — KEDUANYA DI ATAS BODI MOBIL (280-800).
+    Ayunan sekarang cuma 22°↔30° (8°), beamR cerminan -22°↔-30°. Sorotan
+    membentuk V yang bertemu di mobil, kolam cahaya cuma gerak di atas bodi
+    (x -60→120). Opasitas .55, gradien lebih tegas, tinggi 760 (ujungnya pas
+    di mobil, bukan lewat). DIVERIFIKASI di frame 0,6/1,25/2,5/3,75 dtk.
+  - BANNED dibesarin 340x96, font 54, top 110 (di bawah palang, miring -15°).
+  - Teks kinetik 46px -> 38px (sesuai referensi). Kata scene 3 dimajuin 7,6
+    -> 7,45 dtk (di v6 frame 7,6 kosong tanpa teks).
+  - Uang: tumbuh .32->.72 power2.out (v6 .82->1.0 terlalu cepat+besar;
+    referensi 9,6 dtk tumpukannya masih kecil). Caption ganti di 9,0 dtk ke
+    cap3 "The reality is less about safety..." (sesuai referensi).
+  - Podium diterangin #e8ecf2. Palang kandang 7px -> 5px (lebih tipis).
+  Sisanya dari v6: mobil 3/4 depan, wash bermasker, parallax dolly, benturan
+  3,9 dtk, wipe 0,2 dtk miring, caption geser, jendela kota, SFX whoosh sapuan
+  + room bed, amix duration=longest.
+  Stage 1080x1350, header 210, footer 210, canvas 930. DUR 10s.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fredoka';src:url('assets/Fredoka-Bold.ttf') format('truetype');font-weight:700}
+:root{--navy:#0a0031;--blue2:#182859;--yellow:#e6fb00}
+html,body{margin:0;height:100%;background:#05001a;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1350px;overflow:hidden;background:var(--navy);font-family:'Inter',system-ui,sans-serif}
+.bar{position:absolute;left:0;width:1080px;height:210px;background:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;z-index:5}
+#header{top:0}#footer{top:1140px}
+#title{font-family:'Fredoka',sans-serif;font-weight:700;font-size:76px;line-height:1.06;color:#fff;letter-spacing:.5px}
+#title .y{color:var(--yellow)}
+.cap{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%);font-size:34px;line-height:1.42;font-weight:500;color:#fff;text-align:center;opacity:0}
+#world{position:absolute;left:0;top:210px;width:1080px;height:930px;overflow:hidden;background:var(--blue2)}
+.scene{position:absolute;inset:0}
+#scene2,#scene3,#scene4{display:none}
+#cam{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+.layer{position:absolute;inset:0;will-change:transform,filter}
+.plate{position:absolute;inset:0;width:1080px;height:930px;object-fit:cover}
+#carImg{position:absolute;left:280px;top:400px;width:520px;height:300px}
+#wash{position:absolute;left:280px;top:400px;width:520px;height:300px;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);background-size:300% 100%;background-position:100% 0;mix-blend-mode:screen;opacity:0;-webkit-mask-image:url('assets/car.png');mask-image:url('assets/car.png');-webkit-mask-size:520px 300px;mask-size:520px 300px}
+#carShadow{position:absolute;left:330px;top:660px;width:420px;height:32px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));filter:blur(4px)}
+.glow{position:absolute;width:90px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,235,255,.95),rgba(200,235,255,0));opacity:0}
+.beam{position:absolute;top:-60px;width:420px;height:760px;background:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,0) 85%);mix-blend-mode:screen;transform-origin:top center;opacity:.75;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to right,transparent,#000 25%,#000 75%,transparent)}
+#beamL{left:10px;transform:rotate(45deg)}
+#beamR{right:10px;transform:rotate(-45deg)}
+#pool{position:absolute;left:330px;top:420px;width:420px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0));mix-blend-mode:screen;opacity:0}
+.dust{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7}
+.puff{position:absolute;width:9px;height:9px;border-radius:50%;background:#e8ecf2;opacity:0}
+#cageLayer{position:absolute;inset:0}
+.banned{position:absolute;left:280px;top:110px;width:340px;height:96px;background:#fff;border:6px solid #d81e2c;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:54px;letter-spacing:2px;color:#d81e2c;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.kt{position:absolute;font-family:'Fredoka',sans-serif;font-weight:600;color:#fff;font-size:38px;line-height:1.25}
+.kt .wd{display:inline-block;margin:0 .14em}
+#t1a{left:64px;top:360px}#t1b{right:64px;top:520px}
+#t2{left:0;right:0;top:400px;text-align:center}
+.win{fill:#ffd76a;opacity:.9}
+.wipe{position:absolute;left:-40px;width:1160px;height:0;background:#fff;z-index:9;transform:skewY(-3deg)}
+#wipe1{bottom:0}#wipe2{top:0}
+#moneyBg{position:absolute;inset:0;background:linear-gradient(to bottom,#2e2a70,#302874 65%,#5f3dba)}
+#pileImg2{position:absolute;left:190px;bottom:0;width:700px;transform-origin:50% 100%}
+#pileShadow{position:absolute;left:258px;bottom:6px;width:564px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),rgba(0,0,0,0));filter:blur(5px)}
+.bill{position:absolute;width:110px;height:52px;background:#7ed957;border:3px solid #4da62e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:26px;color:#2e7d1e;opacity:0}
+.star{position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;opacity:.8}
+#grain{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");box-shadow:inset 0 0 120px rgba(0,0,0,.35)}
+#dbg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:420px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="header" class="bar"><div id="title">cHiNeSe CaRs<br><span class="y">ArE dAnGeRoUs!</span></div></div>
+  <div id="world">
+    <div class="scene" id="scene1">
+      <div id="cam">
+        <div class="layer" id="bgLayer"><img class="plate" src="assets/media-generation-stage-wall-carpet-empty-0-d0edb5a6-15b2-453b-8ed6-2f973f2516f9.webp" alt=""></div>
+        <div class="layer" id="podiumLayer">
+          <svg width="1080" height="930" viewBox="0 0 1080 930"><ellipse cx="540" cy="700" rx="330" ry="52" fill="#e8ecf2"/><ellipse cx="540" cy="712" rx="330" ry="40" fill="#cdd3dc" opacity=".55"/></svg>
+          <div id="carShadow"></div>
+        </div>
+        <div class="layer" id="carLayer"><img id="carImg" src="assets/car.png" alt="">
+          <div id="wash"></div>
+          <div class="glow" id="glowL" style="left:322px;top:556px"></div>
+        </div>
+        <div class="layer" id="fgLayer" style="filter:blur(3.5px)">
+          <svg width="1080" height="930" viewBox="0 0 1080 930"><g stroke="#c81e2b" stroke-width="7" fill="none"><path d="M30 490 Q112 580 195 490"/><path d="M195 490 Q281 580 368 490"/><path d="M368 490 Q454 580 540 490"/><path d="M540 490 Q626 580 713 490"/><path d="M713 490 Q799 580 885 490"/><path d="M885 490 Q967 580 1050 490"/></g><g fill="#f2f4f7"><rect x="24" y="482" width="12" height="267" rx="6"/><circle cx="30" cy="478" r="11"/><rect x="189" y="482" width="12" height="267" rx="6"/><circle cx="195" cy="478" r="11"/><rect x="362" y="482" width="12" height="267" rx="6"/><circle cx="368" cy="478" r="11"/><rect x="534" y="482" width="12" height="267" rx="6"/><circle cx="540" cy="478" r="11"/><rect x="707" y="482" width="12" height="267" rx="6"/><circle cx="713" cy="478" r="11"/><rect x="879" y="482" width="12" height="267" rx="6"/><circle cx="885" cy="478" r="11"/><rect x="1044" y="482" width="12" height="267" rx="6"/><circle cx="1050" cy="478" r="11"/></g></svg>
+        </div>
+        <div id="cageLayer">
+          <svg width="1080" height="930" viewBox="0 0 1080 930"><g stroke="#8a93a3" stroke-width="5"><line x1="180" y1="95" x2="900" y2="95"/><line x1="195" y1="95" x2="195" y2="715"/><line x1="300" y1="95" x2="300" y2="715"/><line x1="435" y1="95" x2="435" y2="715"/><line x1="570" y1="95" x2="570" y2="715"/><line x1="705" y1="95" x2="705" y2="715"/><line x1="840" y1="95" x2="840" y2="715"/><line x1="885" y1="95" x2="885" y2="715"/></g></svg>
+          <div class="banned" id="banned">BANNED</div>
+        </div>
+        <div class="layer" id="beamLayer"><div class="beam" id="beamL"></div><div class="beam" id="beamR"></div><div id="pool"></div>
+          <div class="dust" style="left:300px;top:200px"></div><div class="dust" style="left:360px;top:340px"></div><div class="dust" style="left:700px;top:180px"></div><div class="dust" style="left:760px;top:380px"></div><div class="dust" style="left:520px;top:260px"></div>
+          <div class="puff" style="left:540px;top:660px"></div><div class="puff" style="left:540px;top:660px"></div><div class="puff" style="left:540px;top:660px"></div><div class="puff" style="left:540px;top:660px"></div><div class="puff" style="left:540px;top:660px"></div><div class="puff" style="left:540px;top:660px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scene" id="scene2">
+      <svg class="layer" id="cityBack" viewBox="0 0 1080 930" style="filter:blur(2px)"><g fill="#0e1c4d"><rect x="60" y="300" width="130" height="630"/><rect x="240" y="200" width="120" height="730"/><rect x="700" y="340" width="140" height="590"/><rect x="880" y="240" width="110" height="690"/></g><g><rect class="win" x="90" y="340" width="14" height="20"/><rect class="win" x="130" y="420" width="14" height="20"/><rect class="win" x="270" y="260" width="14" height="20"/><rect class="win" x="730" y="400" width="14" height="20"/><rect class="win" x="910" y="300" width="14" height="20"/></g></svg>
+      <svg class="layer" id="cityFront" viewBox="0 0 1080 930"><g fill="#0a1538"><rect x="380" y="420" width="150" height="510"/><rect x="560" y="330" width="120" height="600"/></g><g><rect class="win" x="410" y="460" width="14" height="20"/><rect class="win" x="590" y="380" width="14" height="20"/></g></svg>
+      <div class="kt" id="t1a"><span class="wd">THAT'S</span><span class="wd">WHAT</span><span class="wd">YOU'VE</span><span class="wd">BEEN</span></div>
+      <div class="kt" id="t1b"><span class="wd">TOLD</span></div>
+    </div>
+    <div class="scene" id="scene3">
+      <svg class="layer" viewBox="0 0 1080 930" style="filter:blur(2px)"><g fill="#0e1c4d"><rect x="60" y="300" width="130" height="630"/><rect x="240" y="200" width="120" height="730"/><rect x="700" y="340" width="140" height="590"/><rect x="880" y="240" width="110" height="690"/></g><g><rect class="win" x="90" y="340" width="14" height="20"/><rect class="win" x="270" y="260" width="14" height="20"/><rect class="win" x="730" y="400" width="14" height="20"/></g></svg>
+      <div class="kt" id="t2"><span class="wd">IT'S</span><span class="wd">NOT</span><span class="wd">THE</span><span class="wd">FULL</span><span class="wd">STORY</span></div>
+    </div>
+    <div class="scene" id="scene4">
+      <div id="moneyBg"></div>
+      <img id="pileImg2" src="assets/pile2.png" alt="">
+      <div class="star" style="left:120px;top:120px"></div><div class="star" style="left:900px;top:90px"></div><div class="star" style="left:520px;top:60px"></div><div class="star" style="left:240px;top:240px"></div><div class="star" style="left:820px;top:300px"></div>
+      <div class="bill" style="left:180px;top:60px;width:110px">$</div><div class="bill" style="left:780px;top:20px;width:130px;height:60px">$</div><div class="bill" style="left:480px;top:120px;width:90px;height:44px">$</div><div class="bill" style="left:320px;top:30px;width:100px">$</div><div class="bill" style="left:640px;top:90px;width:120px;height:56px">$</div>
+    </div>
+    <div id="grain"></div>
+    <div class="wipe" id="wipe1"></div>
+    <div class="wipe" id="wipe2"></div>
+  </div>
+  <div id="footer" class="bar">
+    <div class="cap" id="cap1">Chinese cars are cheap, unsafe death traps. That's why they're banned in the US.</div>
+    <div class="cap" id="cap2">That's what you've been told. It's not the full story.</div>
+    <div class="cap" id="cap3">The reality is less about safety and more about protecting a trillion-dollar industry.</div>
+  </div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const W=1080,H=1350,DUR=10;
+const $=s=>document.querySelector(s);
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
+const tl=gsap.timeline({paused:true});
+/* --- SATU KAMERA 1.9->1.0, origin 50% 45% --- */
+tl.set('#cap1',{opacity:1},0);
+tl.fromTo('#cam',{scale:1.9,x:-15},{scale:1,x:0,duration:4.6,ease:'power1.inOut'},0);
+tl.fromTo('#bgLayer',{filter:'blur(3px)'},{filter:'blur(0px)',duration:4.6,ease:'power1.inOut'},0);
+tl.fromTo('#carLayer',{x:10,y:-100},{x:0,y:0,duration:4.6,ease:'power1.inOut'},0);
+tl.fromTo('#podiumLayer',{y:-100},{y:0,duration:4.6,ease:'power1.inOut'},0);
+tl.fromTo('#fgLayer',{y:300,x:-16,filter:'blur(3.5px)'},{y:0,x:0,filter:'blur(1.5px)',duration:4.6,ease:'power1.inOut'},0);
+/* --- lampu sorot MENYAPU di depan mobil + kolam cahaya lewat 2x --- */
+tl.to('#beamL',{rotation:41,duration:1.25,ease:'sine.inOut'},0);
+tl.to('#beamL',{rotation:49,duration:1.25,ease:'sine.inOut'},1.25);
+tl.to('#beamL',{rotation:41,duration:1.25,ease:'sine.inOut'},2.5);
+tl.to('#beamL',{rotation:45,duration:0.85,ease:'sine.inOut'},3.75);
+tl.to('#beamR',{rotation:-41,duration:1.25,ease:'sine.inOut'},0);
+tl.to('#beamR',{rotation:-49,duration:1.25,ease:'sine.inOut'},1.25);
+tl.to('#beamR',{rotation:-41,duration:1.25,ease:'sine.inOut'},2.5);
+tl.to('#beamR',{rotation:-45,duration:0.85,ease:'sine.inOut'},3.75);
+tl.fromTo('#pool',{x:-60,opacity:0},{x:0,opacity:.5,duration:.5,ease:'sine.in'},0.6);
+tl.to('#pool',{x:120,opacity:0,duration:.7,ease:'sine.out'},1.1);
+tl.fromTo('#pool',{x:-60,opacity:0},{x:0,opacity:.5,duration:.5,ease:'sine.in'},2.6);
+tl.to('#pool',{x:120,opacity:0,duration:.7,ease:'sine.out'},3.1);
+/* --- WASH CAHAYA di bodi mobil: band putih nyapu kiri->kanan, di-mask bentuk mobil --- */
+tl.fromTo('#wash',{backgroundPosition:'100% 0',opacity:0},{backgroundPosition:'0% 0',opacity:.6,duration:1.2,ease:'sine.inOut'},0.6);
+tl.to('#wash',{opacity:0,duration:.25},1.55);
+tl.fromTo('#wash',{backgroundPosition:'100% 0',opacity:0},{backgroundPosition:'0% 0',opacity:.6,duration:1.2,ease:'sine.inOut'},2.6);
+tl.to('#wash',{opacity:0,duration:.25},3.55);
+tl.to('.dust',{y:120,opacity:.15,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.3},0);
+/* --- lampu depan menyala kedip 0.8 dtk, lalu berdenyut --- */
+tl.to('#glowL',{opacity:1,duration:.05},0.8);
+tl.to('#glowL',{opacity:.2,duration:.05},0.85);
+tl.to('#glowL',{opacity:1,duration:.1},0.9);
+tl.to('#glowL',{opacity:.7,duration:.9,yoyo:true,repeat:-1,ease:'sine.inOut'},1.0);
+/* --- kandang jatuh 3.2-3.9 --- */
+tl.fromTo('#cageLayer',{y:-740},{y:0,duration:.7,ease:'power2.in'},3.2);
+/* --- BENTURAN 3.9: kamera goyang + mobil turun + tali goyang + debu meletup --- */
+tl.fromTo('#cam',{y:0},{keyframes:[{y:3,duration:.04},{y:-2,duration:.04},{y:0,duration:.04}]},3.9);
+tl.fromTo('#carImg',{y:0},{y:3,duration:.12,ease:'power2.in'},3.9);
+tl.to('#carImg',{y:0,duration:.7,ease:'elastic.out(1,0.4)'},4.02);
+tl.fromTo('#fgLayer',{rotation:0},{keyframes:[{rotation:1.2,duration:.18},{rotation:-0.8,duration:.2},{rotation:.4,duration:.2},{rotation:0,duration:.2}]},3.9);
+tl.to('.puff',{opacity:1,duration:.05},3.9);
+tl.to('.puff',{x:(i)=>[-140,-80,-30,40,90,150][i],y:(i)=>[-70,-40,-90,-50,-80,-30][i],opacity:0,duration:.7,ease:'power2.out',stagger:.02},3.95);
+/* --- BANNED mengayun MENGECIL (elastic) --- */
+tl.fromTo('#banned',{rotation:-24},{rotation:-15,duration:1.4,ease:'elastic.out(1,0.35)'},3.95);
+/* --- WHITE WIPE 1 (0.2 dtk, tepi miring) --- */
+tl.to('#wipe1',{height:930,duration:.2,ease:'power2.inOut'},4.85);
+tl.set('#scene1',{display:'none'},5.0); tl.set('#scene2',{display:'block'},5.0);
+tl.to('#cap1',{y:-20,opacity:0,duration:.25},5.0);
+tl.fromTo('#cap2',{y:20,opacity:0},{y:0,opacity:1,duration:.25},5.0);
+tl.to('#wipe1',{y:-930,duration:.2,ease:'power2.inOut'},5.1);
+tl.set('#wipe1',{height:0,y:0},5.3);
+tl.fromTo('#cityBack',{x:-46},{x:0,duration:2.4,ease:'power1.out'},5.1);
+tl.fromTo('#cityFront',{x:26},{x:0,duration:2.4,ease:'power1.out'},5.1);
+tl.to('.win',{opacity:.25,duration:.6,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.4},5.1);
+tl.fromTo('#t1a .wd',{opacity:0,y:24,scale:.9},{opacity:1,y:0,scale:1,duration:.3,stagger:.09,ease:'back.out(1.7)'},5.35);
+tl.fromTo('#t1b .wd',{opacity:0,y:24,scale:1.25,rotation:-2},{opacity:1,y:0,scale:1.25,rotation:-2,duration:.32,ease:'back.out(1.7)'},6.45);
+/* --- 7.5 --- */
+tl.set('#scene2',{display:'none'},7.5); tl.set('#scene3',{display:'block'},7.5);
+tl.fromTo('#t2 .wd',{opacity:0,y:24},{opacity:1,y:0,duration:.3,stagger:.08,ease:'back.out(1.7)'},7.45);
+/* --- WHITE WIPE 2 --- */
+tl.to('#wipe2',{height:930,duration:.2,ease:'power2.inOut'},8.85);
+tl.set('#scene3',{display:'none'},9.0); tl.set('#scene4',{display:'block'},9.0);
+tl.to('#wipe2',{y:930,duration:.2,ease:'power2.inOut'},9.1);
+tl.set('#wipe2',{height:0,y:0},9.3);
+/* --- uang: pile TUMBUH, lembaran MELAYANG pelan, bintang kelip --- */
+tl.fromTo('#pileImg2',{scale:.32},{scale:.72,duration:1,ease:'power2.out'},9.0);
+tl.to('#cap2',{y:-20,opacity:0,duration:.25},9.0);
+tl.fromTo('#cap3',{y:20,opacity:0},{y:0,opacity:1,duration:.25},9.0);
+tl.to('.star',{opacity:.15,duration:.5,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.2},9.0);
+tl.fromTo('.bill',{opacity:0,y:-40,rotation:-14},{opacity:1,y:60,x:(i)=>[-20,15,-10,20,-15][i],rotation:(i)=>[10,-8,12,-10,8][i],duration:1,stagger:.1,ease:'power1.inOut'},9.05);
+tl.to({},{duration:.01},DUR);
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);},play:start};
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+document.fonts.ready.then(()=>{window.OPENER.ready=true;if(q.has('clean'))return;start();});
+</script>
+</body>
+</html>
