@@ -1,0 +1,45 @@
+import { CalculateMetadataFunction, Composition } from "remotion";
+import { AeydamTest } from "./AeydamTest";
+import { Semi3D } from "./semi3d/Semi3D";
+
+type Props = {};
+
+const calculateMetadata: CalculateMetadataFunction<Props> = () => {
+  return {};
+};
+
+export const MyComposition = () => {
+  return (
+    <>
+      <Composition
+        id="MyComp"
+        component={MyComponent}
+        durationInFrames={60}
+        fps={30}
+        width={1280}
+        height={720}
+        calculateMetadata={calculateMetadata}
+      />
+      <Composition
+        id="AeydamTest5s"
+        component={AeydamTest}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AeydamSemi3D"
+        component={Semi3D}
+        durationInFrames={150}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+    </>
+  );
+};
+
+export const MyComponent: React.FC<Props> = () => {
+  return null;
+};
