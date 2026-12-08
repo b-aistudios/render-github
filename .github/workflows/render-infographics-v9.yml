@@ -1,0 +1,53 @@
+name: Render Infographics Hook v9
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Video to render"
+        required: true
+        default: "hook-10s-v9"
+        type: choice
+        options:
+          - hook-10s-v9
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: infographics-hook-v9
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: infographics-hook-v9/package-lock.json
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Serve project
+        run: nohup python3 -m http.server 5178 --directory . > /tmp/http.log 2>&1 &
+
+      - name: Render frames
+        run: FPS=30 URL=http://127.0.0.1:5178/index.html?clean=1 OUT=frames node scripts/export-frames.mjs
+
+      - name: Encode MP4 with SFX mix
+        run: bash encode.sh
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: hook-10s-v9-video
+          path: infographics-hook-v9/hook-10s-v9.mp4
+          if-no-files-found: error
+          retention-days: 7
