@@ -11,6 +11,7 @@ on:
         options:
           - AeydamSemi3D
           - AeydamSemi3D10s
+          - Explainer10s
           - AeydamTest5s
           - MyComp
 
