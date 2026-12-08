@@ -4,6 +4,7 @@ import { Explainer10s } from "./Explainer10s";
 import { Semi3D } from "./semi3d/Semi3D";
 import { WhatIfHujan } from "./semi3d/WhatIfHujan";
 import { ExplainerSemi3D } from "./semi3d/ExplainerSemi3D";
+import { WhatIfSalju } from "./semi3d/WhatIfSalju";
 
 type Props = {};
 
@@ -67,6 +68,14 @@ export const MyComposition = () => {
         id="ExplainerSemi3D10s"
         component={ExplainerSemi3D}
         durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="WhatIfSalju30s"
+        component={WhatIfSalju}
+        durationInFrames={900}
         fps={30}
         width={1080}
         height={1920}
