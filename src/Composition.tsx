@@ -36,6 +36,14 @@ export const MyComposition = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="AeydamSemi3D10s"
+        component={Semi3D}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

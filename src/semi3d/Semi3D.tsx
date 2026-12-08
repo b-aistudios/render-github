@@ -231,10 +231,16 @@ function drawWorld(
 
 export const Semi3D: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const ref = useRef<HTMLCanvasElement>(null);
 
-  const shot = frame < 75 ? SHOTS[0] : SHOTS[1];
+  // Duration-aware: shot 1 = first half, shot 2 = second half,
+  // so the same component works for 5s (150f) and 10s (300f).
+  const mid = Math.floor(durationInFrames / 2);
+  const shot =
+    frame < mid
+      ? { ...SHOTS[0], start: 0, end: mid }
+      : { ...SHOTS[1], start: mid, end: durationInFrames };
   const u = (frame - shot.start) / Math.max(1, shot.end - shot.start - 1);
   const p = ease(u);
   const t = frame / fps;
@@ -279,7 +285,7 @@ export const Semi3D: React.FC = () => {
     dt >= 0 && dt < 0.28 ? (1 - dt / 0.28) * 0.34 * (dt < 0.05 ? 1 : 0.55) : 0;
 
   const titleOpacity = clamp((frame - shot.start + 1) / 7);
-  const titleY = shot.start === 0 && frame < 75 ? 290 : 235;
+  const titleY = shot.start === 0 && frame < mid ? 290 : 235;
 
   return (
     <AbsoluteFill style={{ background: "#122638" }}>
@@ -393,7 +399,7 @@ export const Semi3D: React.FC = () => {
             color: "white",
             fontFamily: "sans-serif",
             fontWeight: 900,
-            fontSize: frame < 75 ? 108 : 73,
+            fontSize: frame < mid ? 108 : 73,
             lineHeight: 1,
             textAlign: "center",
             textShadow: "0 8px 40px rgba(0,0,0,0.6)",
@@ -481,7 +487,7 @@ export const Semi3D: React.FC = () => {
       >
         <div
           style={{
-            width: `${((frame + 1) / 150) * 100}%`,
+            width: `${((frame + 1) / durationInFrames) * 100}%`,
             height: "100%",
             background: "#eac681",
             borderRadius: 3,
@@ -498,7 +504,7 @@ export const Semi3D: React.FC = () => {
           fontSize: 30,
         }}
       >
-        f {String(frame).padStart(3, "0")} / 150
+        f {String(frame).padStart(3, "0")} / {durationInFrames}
       </div>
     </AbsoluteFill>
   );
