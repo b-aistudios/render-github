@@ -1,0 +1,19 @@
+name: Download Snow rig
+on:
+  workflow_dispatch:
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Snow rig zip
+        run: |
+          curl -fsSL -o snow_v02.zip "https://studio.blender.org/download-source/files/8b/8b8cfa3e2d0781c893d952513152347f/8b8cfa3e2d0781c893d952513152347f.zip"
+          ls -lh snow_v02.zip
+          file snow_v02.zip
+          test "$(stat -c%s snow_v02.zip)" -gt 100000000
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snow-rig
+          path: snow_v02.zip
+          retention-days: 7
