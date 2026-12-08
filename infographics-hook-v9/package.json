@@ -1,0 +1,9 @@
+{
+  "name": "infographics-hook-v9",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "puppeteer": "^26.0.0"
+  }
+}
