@@ -2,6 +2,7 @@ import { CalculateMetadataFunction, Composition } from "remotion";
 import { AeydamTest } from "./AeydamTest";
 import { Explainer10s } from "./Explainer10s";
 import { Semi3D } from "./semi3d/Semi3D";
+import { WhatIfHujan } from "./semi3d/WhatIfHujan";
 
 type Props = {};
 
@@ -48,6 +49,14 @@ export const MyComposition = () => {
       <Composition
         id="Explainer10s"
         component={Explainer10s}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="WhatIfHujan10s"
+        component={WhatIfHujan}
         durationInFrames={300}
         fps={30}
         width={1080}
