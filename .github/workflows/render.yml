@@ -12,6 +12,7 @@ on:
           - AeydamSemi3D
           - AeydamSemi3D10s
           - Explainer10s
+          - ExplainerSemi3D10s
           - WhatIfHujan10s
           - AeydamTest5s
           - MyComp
