@@ -1,0 +1,35 @@
+name: Vivian Batch 21-26
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: [21, 22, 23, 24, 25, 26]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+          python3 --version
+
+      - name: Build episode ${{ matrix.ep }}
+        run: |
+          mkdir -p out
+          python3 vivian-batch/build_episode.py --ep ${{ matrix.ep }} --work vivian-batch --out out/ep${{ matrix.ep }}.mp4
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 out/ep${{ matrix.ep }}.mp4
+
+      - name: Upload episode ${{ matrix.ep }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vivian-ep${{ matrix.ep }}
+          path: out/ep${{ matrix.ep }}.mp4
+          retention-days: 7
