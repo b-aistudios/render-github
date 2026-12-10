@@ -1,0 +1,1560 @@
+[
+  {
+    "ep": 21,
+    "theme": "work / office",
+    "word_count": 228,
+    "vo_total": 84.2,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep21/vo-hook.mp3",
+        "duration": 5.82,
+        "phrases": [
+          [
+            "My husband says his job",
+            "hook"
+          ],
+          [
+            "is SO stressful.",
+            "hook"
+          ],
+          [
+            "So I made a list",
+            "hook"
+          ],
+          [
+            "of his hardest day.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep21/vo-j1.mp3",
+        "duration": 15.36,
+        "phrases": [
+          [
+            "He came home and said,",
+            "normal"
+          ],
+          [
+            "\"I had six meetings today.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Six meetings?",
+            "normal"
+          ],
+          [
+            "What did you decide?\"",
+            "normal"
+          ],
+          [
+            "He said, \"We decided to",
+            "normal"
+          ],
+          [
+            "have another meeting tomorrow.\"",
+            "normal"
+          ],
+          [
+            "I said, \"So you talked",
+            "normal"
+          ],
+          [
+            "about talking. That is not",
+            "punch"
+          ],
+          [
+            "a job. That is a hobby.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep21/vo-j2.mp3",
+        "duration": 12.48,
+        "phrases": [
+          [
+            "Then he said, \"My boss",
+            "normal"
+          ],
+          [
+            "thinks I am lazy, because",
+            "normal"
+          ],
+          [
+            "I finished everything by lunch.\"",
+            "normal"
+          ],
+          [
+            "I said, \"So being fast",
+            "normal"
+          ],
+          [
+            "is lazy now?",
+            "normal"
+          ],
+          [
+            "Tell your boss to try",
+            "punch"
+          ],
+          [
+            "being slow. It takes all day.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep21/vo-j3.mp3",
+        "duration": 14.46,
+        "phrases": [
+          [
+            "Then he said, \"I answered",
+            "normal"
+          ],
+          [
+            "forty emails today.",
+            "normal"
+          ],
+          [
+            "Mostly, please see the email",
+            "normal"
+          ],
+          [
+            "below.\" I said, \"So you",
+            "normal"
+          ],
+          [
+            "read emails about emails.\"",
+            "normal"
+          ],
+          [
+            "He said, \"And I replied",
+            "normal"
+          ],
+          [
+            "to all of them.\"",
+            "normal"
+          ],
+          [
+            "I said, \"No wonder you",
+            "punch"
+          ],
+          [
+            "are tired.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep21/vo-j4.mp3",
+        "duration": 16.44,
+        "phrases": [
+          [
+            "Then he said, \"I skipped",
+            "normal"
+          ],
+          [
+            "lunch again.\" I said, \"Why?",
+            "normal"
+          ],
+          [
+            "You love lunch.\"",
+            "normal"
+          ],
+          [
+            "He said, \"I was too",
+            "normal"
+          ],
+          [
+            "busy working.\" I said, \"You",
+            "normal"
+          ],
+          [
+            "had six meetings about nothing,",
+            "normal"
+          ],
+          [
+            "but no time for a",
+            "normal"
+          ],
+          [
+            "sandwich? That is not hard",
+            "punch"
+          ],
+          [
+            "work. That is bad planning.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep21/vo-j5.mp3",
+        "duration": 14.98,
+        "phrases": [
+          [
+            "Then he asked, \"Do you",
+            "normal"
+          ],
+          [
+            "think I will get a",
+            "normal"
+          ],
+          [
+            "promotion?\" I said, \"Yes.",
+            "normal"
+          ],
+          [
+            "You are the best at",
+            "normal"
+          ],
+          [
+            "meetings about meetings.\"",
+            "normal"
+          ],
+          [
+            "He said, \"Really?\"",
+            "normal"
+          ],
+          [
+            "I said, \"Yes.",
+            "normal"
+          ],
+          [
+            "You can talk about nothing",
+            "punch"
+          ],
+          [
+            "for hours. That is management.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep21/vo-cta.mp3",
+        "duration": 4.66,
+        "phrases": [
+          [
+            "Which one is your husband?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "ep": 22,
+    "theme": "parenting / kids",
+    "word_count": 232,
+    "vo_total": 83.76,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep22/vo-hook.mp3",
+        "duration": 5.94,
+        "phrases": [
+          [
+            "My kids think I am",
+            "hook"
+          ],
+          [
+            "their personal servant.",
+            "hook"
+          ],
+          [
+            "So I made a list",
+            "hook"
+          ],
+          [
+            "of my job description.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep22/vo-j1.mp3",
+        "duration": 14.21,
+        "phrases": [
+          [
+            "My son came in and",
+            "normal"
+          ],
+          [
+            "said, \"Mom, I am hungry.\"",
+            "normal"
+          ],
+          [
+            "I said, \"We just had",
+            "normal"
+          ],
+          [
+            "lunch.\" He said, \"That was",
+            "normal"
+          ],
+          [
+            "an hour ago.\"",
+            "normal"
+          ],
+          [
+            "I said, \"So I am",
+            "normal"
+          ],
+          [
+            "a restaurant now?",
+            "normal"
+          ],
+          [
+            "We open for dinner at",
+            "punch"
+          ],
+          [
+            "six. No reservations.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep22/vo-j2.mp3",
+        "duration": 15.97,
+        "phrases": [
+          [
+            "Then my daughter said, \"Mom,",
+            "normal"
+          ],
+          [
+            "where are my socks?\"",
+            "normal"
+          ],
+          [
+            "I said, \"In your drawer.\"",
+            "normal"
+          ],
+          [
+            "She said, \"I looked.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Did you look",
+            "normal"
+          ],
+          [
+            "with your eyes, or just",
+            "normal"
+          ],
+          [
+            "open the drawer and panic?",
+            "normal"
+          ],
+          [
+            "I found them in five",
+            "normal"
+          ],
+          [
+            "seconds. I should charge a",
+            "punch"
+          ],
+          [
+            "finding fee.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep22/vo-j3.mp3",
+        "duration": 12.67,
+        "phrases": [
+          [
+            "Then my son said, \"Mom,",
+            "normal"
+          ],
+          [
+            "help me with my homework.\"",
+            "normal"
+          ],
+          [
+            "I said, \"What is it",
+            "normal"
+          ],
+          [
+            "about?\" He said, \"Math.\"",
+            "normal"
+          ],
+          [
+            "I said, \"That is your",
+            "normal"
+          ],
+          [
+            "father's job. Homework is like",
+            "normal"
+          ],
+          [
+            "a hot potato.",
+            "punch"
+          ],
+          [
+            "Nobody wants it.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep22/vo-j4.mp3",
+        "duration": 15.44,
+        "phrases": [
+          [
+            "Then I said, \"Clean your",
+            "normal"
+          ],
+          [
+            "room.\" My daughter said, \"Why?",
+            "normal"
+          ],
+          [
+            "It is my room.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Because I can",
+            "normal"
+          ],
+          [
+            "see the floor is gone.\"",
+            "normal"
+          ],
+          [
+            "She said, \"That is called",
+            "normal"
+          ],
+          [
+            "decoration.\" I said, \"No.",
+            "normal"
+          ],
+          [
+            "That is called a mess",
+            "punch"
+          ],
+          [
+            "with confidence.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep22/vo-j5.mp3",
+        "duration": 14.38,
+        "phrases": [
+          [
+            "Then at bedtime my son",
+            "normal"
+          ],
+          [
+            "said, \"Mom, I am not",
+            "normal"
+          ],
+          [
+            "tired.\" I said, \"Then lie",
+            "normal"
+          ],
+          [
+            "down and rest your eyes.\"",
+            "normal"
+          ],
+          [
+            "He said, \"Five more minutes.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You said that",
+            "normal"
+          ],
+          [
+            "an hour ago.",
+            "normal"
+          ],
+          [
+            "Go to bed.",
+            "punch"
+          ],
+          [
+            "Tomorrow you will thank me.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep22/vo-cta.mp3",
+        "duration": 5.15,
+        "phrases": [
+          [
+            "Which one is your kid?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "ep": 23,
+    "theme": "driving / cop",
+    "word_count": 233,
+    "vo_total": 84.9,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep23/vo-hook.mp3",
+        "duration": 5.2,
+        "phrases": [
+          [
+            "My husband got pulled over",
+            "hook"
+          ],
+          [
+            "by the police.",
+            "hook"
+          ],
+          [
+            "So I made a list",
+            "hook"
+          ],
+          [
+            "of what happened next.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep23/vo-j1.mp3",
+        "duration": 15.09,
+        "phrases": [
+          [
+            "The officer said, \"Sir, do",
+            "normal"
+          ],
+          [
+            "you know how fast you",
+            "normal"
+          ],
+          [
+            "were going?\" My husband said,",
+            "normal"
+          ],
+          [
+            "\"No, but my wife does.",
+            "normal"
+          ],
+          [
+            "She tells me every time.\"",
+            "normal"
+          ],
+          [
+            "The officer said, \"License, please.\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"It is",
+            "normal"
+          ],
+          [
+            "in my wallet.",
+            "punch"
+          ],
+          [
+            "At home.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep23/vo-j2.mp3",
+        "duration": 13.68,
+        "phrases": [
+          [
+            "Then the officer said, \"Your",
+            "normal"
+          ],
+          [
+            "tail light is out.\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"It was",
+            "normal"
+          ],
+          [
+            "working this morning.\"",
+            "normal"
+          ],
+          [
+            "The officer said, \"It is",
+            "normal"
+          ],
+          [
+            "not working now.\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"Maybe it",
+            "punch"
+          ],
+          [
+            "is tired. The light is shy.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep23/vo-j3.mp3",
+        "duration": 14.73,
+        "phrases": [
+          [
+            "Then the officer said, \"Open",
+            "normal"
+          ],
+          [
+            "the trunk, please.\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"Sure.\"",
+            "normal"
+          ],
+          [
+            "The officer looked inside and",
+            "normal"
+          ],
+          [
+            "said, \"Why is there a",
+            "normal"
+          ],
+          [
+            "chair in here?\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"For sitting.",
+            "normal"
+          ],
+          [
+            "It is a spare chair.",
+            "punch"
+          ],
+          [
+            "For spare sitting.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep23/vo-j4.mp3",
+        "duration": 14.91,
+        "phrases": [
+          [
+            "Then my husband's phone rang.",
+            "normal"
+          ],
+          [
+            "It was me.",
+            "normal"
+          ],
+          [
+            "I said, \"Where are you?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Talking to a",
+            "normal"
+          ],
+          [
+            "nice officer.\" I said, \"Be",
+            "normal"
+          ],
+          [
+            "polite.\" He said, \"I am",
+            "normal"
+          ],
+          [
+            "being polite. I offered him",
+            "normal"
+          ],
+          [
+            "a chair. It is a",
+            "punch"
+          ],
+          [
+            "very good chair.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep23/vo-j5.mp3",
+        "duration": 16.36,
+        "phrases": [
+          [
+            "Then the officer said, \"I",
+            "normal"
+          ],
+          [
+            "am giving you a warning.\"",
+            "normal"
+          ],
+          [
+            "My husband said, \"Thank you,",
+            "normal"
+          ],
+          [
+            "officer.\" Then he drove off",
+            "normal"
+          ],
+          [
+            "and said to me, \"See?",
+            "normal"
+          ],
+          [
+            "I talked my way out",
+            "normal"
+          ],
+          [
+            "of it.\" I said, \"You",
+            "normal"
+          ],
+          [
+            "got a warning and a",
+            "punch"
+          ],
+          [
+            "chair inspection. That is not winning.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep23/vo-cta.mp3",
+        "duration": 4.93,
+        "phrases": [
+          [
+            "Which one is your husband?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "ep": 24,
+    "theme": "shopping / grocery",
+    "word_count": 236,
+    "vo_total": 83.55,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep24/vo-hook.mp3",
+        "duration": 5.08,
+        "phrases": [
+          [
+            "My husband went grocery shopping",
+            "hook"
+          ],
+          [
+            "alone. So I made a",
+            "hook"
+          ],
+          [
+            "list of what came home.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep24/vo-j1.mp3",
+        "duration": 13.48,
+        "phrases": [
+          [
+            "I gave him a list",
+            "normal"
+          ],
+          [
+            "with five things.",
+            "normal"
+          ],
+          [
+            "He came home with twelve",
+            "normal"
+          ],
+          [
+            "bags. I said, \"Where is",
+            "normal"
+          ],
+          [
+            "the milk?\" He said, \"They",
+            "normal"
+          ],
+          [
+            "did not have milk.",
+            "normal"
+          ],
+          [
+            "But I got chips.\"",
+            "punch"
+          ],
+          [
+            "I said, \"Chips are not milk.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep24/vo-j2.mp3",
+        "duration": 12.41,
+        "phrases": [
+          [
+            "Then I said, \"How much",
+            "normal"
+          ],
+          [
+            "did you spend?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Only a little.",
+            "normal"
+          ],
+          [
+            "Two hundred dollars.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Two hundred dollars",
+            "normal"
+          ],
+          [
+            "for snacks and no milk?",
+            "normal"
+          ],
+          [
+            "You went shopping like a",
+            "punch"
+          ],
+          [
+            "kid with a credit card.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep24/vo-j3.mp3",
+        "duration": 15.08,
+        "phrases": [
+          [
+            "Then he said, \"The cart",
+            "normal"
+          ],
+          [
+            "had a mind of its",
+            "normal"
+          ],
+          [
+            "own.\" I said, \"What does",
+            "normal"
+          ],
+          [
+            "that mean?\" He said, \"It",
+            "normal"
+          ],
+          [
+            "kept going to the snack",
+            "normal"
+          ],
+          [
+            "aisle.\" I said, \"The cart",
+            "normal"
+          ],
+          [
+            "did not do that.",
+            "normal"
+          ],
+          [
+            "You did that.",
+            "punch"
+          ],
+          [
+            "Your willpower was broken.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep24/vo-j4.mp3",
+        "duration": 17.48,
+        "phrases": [
+          [
+            "Then he said, \"I used",
+            "normal"
+          ],
+          [
+            "a coupon. I saved five",
+            "normal"
+          ],
+          [
+            "dollars.\" I said, \"And how",
+            "normal"
+          ],
+          [
+            "much did you spend to",
+            "normal"
+          ],
+          [
+            "save it?\" He said, \"Two",
+            "normal"
+          ],
+          [
+            "hundred dollars.\" I said, \"You",
+            "normal"
+          ],
+          [
+            "spent two hundred to save",
+            "normal"
+          ],
+          [
+            "five. That is not saving.",
+            "punch"
+          ],
+          [
+            "That is shopping with extra steps.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep24/vo-j5.mp3",
+        "duration": 15.34,
+        "phrases": [
+          [
+            "Then I opened the freezer",
+            "normal"
+          ],
+          [
+            "and said, \"Why is there",
+            "normal"
+          ],
+          [
+            "ice cream in here?\"",
+            "normal"
+          ],
+          [
+            "He said, \"It was on",
+            "normal"
+          ],
+          [
+            "sale. We have room now.",
+            "normal"
+          ],
+          [
+            "I ate the vegetables.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You ate the",
+            "normal"
+          ],
+          [
+            "vegetables to make room for",
+            "normal"
+          ],
+          [
+            "ice cream?\" He said, \"It",
+            "punch"
+          ],
+          [
+            "was a sacrifice.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep24/vo-cta.mp3",
+        "duration": 4.68,
+        "phrases": [
+          [
+            "Which one is your husband?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "ep": 25,
+    "theme": "phone / social media",
+    "word_count": 236,
+    "vo_total": 83.87,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep25/vo-hook.mp3",
+        "duration": 4.22,
+        "phrases": [
+          [
+            "My husband is addicted to",
+            "hook"
+          ],
+          [
+            "his phone. So I made",
+            "hook"
+          ],
+          [
+            "a list.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep25/vo-j1.mp3",
+        "duration": 11.38,
+        "phrases": [
+          [
+            "At dinner I said, \"Put",
+            "normal"
+          ],
+          [
+            "your phone down.\"",
+            "normal"
+          ],
+          [
+            "He said, \"One second.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You said that",
+            "normal"
+          ],
+          [
+            "ten minutes ago.\"",
+            "normal"
+          ],
+          [
+            "He said, \"It is a",
+            "normal"
+          ],
+          [
+            "cat falling off a table.",
+            "punch"
+          ],
+          [
+            "It is a very talented cat.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep25/vo-j2.mp3",
+        "duration": 14.2,
+        "phrases": [
+          [
+            "Then at midnight I said,",
+            "normal"
+          ],
+          [
+            "\"Are you still awake?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Almost done.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Done with what?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Watching videos.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You have watched",
+            "normal"
+          ],
+          [
+            "videos for three hours.",
+            "punch"
+          ],
+          [
+            "Short videos, long night.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep25/vo-j3.mp3",
+        "duration": 17.11,
+        "phrases": [
+          [
+            "Then he said, \"Look, my",
+            "normal"
+          ],
+          [
+            "photo got a hundred likes.\"",
+            "normal"
+          ],
+          [
+            "I said, \"A hundred people",
+            "normal"
+          ],
+          [
+            "liked a photo of your",
+            "normal"
+          ],
+          [
+            "lunch?\" He said, \"It was",
+            "normal"
+          ],
+          [
+            "a very good sandwich.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You took forty",
+            "normal"
+          ],
+          [
+            "photos of a sandwich.",
+            "normal"
+          ],
+          [
+            "The sandwich is gone.",
+            "punch"
+          ],
+          [
+            "The likes are forever.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep25/vo-j4.mp3",
+        "duration": 13.99,
+        "phrases": [
+          [
+            "Then he forgot his password",
+            "normal"
+          ],
+          [
+            "and said, \"I am locked",
+            "normal"
+          ],
+          [
+            "out of my account.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Use the reset",
+            "normal"
+          ],
+          [
+            "button.\" He said, \"I forgot",
+            "normal"
+          ],
+          [
+            "that password too.\"",
+            "normal"
+          ],
+          [
+            "I said, \"So you have",
+            "punch"
+          ],
+          [
+            "one password, and it is gone.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep25/vo-j5.mp3",
+        "duration": 18.41,
+        "phrases": [
+          [
+            "Then his phone died and",
+            "normal"
+          ],
+          [
+            "he said, \"My phone is",
+            "normal"
+          ],
+          [
+            "dead.\" I said, \"Charge it.\"",
+            "normal"
+          ],
+          [
+            "He said, \"I cannot.",
+            "normal"
+          ],
+          [
+            "The charger is in the",
+            "normal"
+          ],
+          [
+            "car.\" I said, \"So go",
+            "normal"
+          ],
+          [
+            "get it.\" He said, \"But",
+            "normal"
+          ],
+          [
+            "then I cannot use my",
+            "normal"
+          ],
+          [
+            "phone.\" I said, \"That is",
+            "normal"
+          ],
+          [
+            "the point. Talk to me",
+            "punch"
+          ],
+          [
+            "instead. Until the phone charges.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep25/vo-cta.mp3",
+        "duration": 4.56,
+        "phrases": [
+          [
+            "Which one is your husband?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "ep": 26,
+    "theme": "gym / health",
+    "word_count": 232,
+    "vo_total": 85.91,
+    "segments": [
+      {
+        "name": "hook",
+        "file": "vo/ep26/vo-hook.mp3",
+        "duration": 4.27,
+        "phrases": [
+          [
+            "My husband joined the gym.",
+            "hook"
+          ],
+          [
+            "So I made a list",
+            "hook"
+          ],
+          [
+            "of his fitness journey.",
+            "hook"
+          ]
+        ]
+      },
+      {
+        "name": "j1",
+        "file": "vo/ep26/vo-j1.mp3",
+        "duration": 15.31,
+        "phrases": [
+          [
+            "On day one he came",
+            "normal"
+          ],
+          [
+            "home and said, \"I worked",
+            "normal"
+          ],
+          [
+            "out for two hours.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Two hours?",
+            "normal"
+          ],
+          [
+            "What did you do?\"",
+            "normal"
+          ],
+          [
+            "He said, \"I walked on",
+            "normal"
+          ],
+          [
+            "the treadmill. One hour was",
+            "normal"
+          ],
+          [
+            "finding parking.\" I said, \"So",
+            "punch"
+          ],
+          [
+            "you exercised your patience.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j2",
+        "file": "vo/ep26/vo-j2.mp3",
+        "duration": 14.47,
+        "phrases": [
+          [
+            "Then he said, \"I can",
+            "normal"
+          ],
+          [
+            "feel my muscles growing.\"",
+            "normal"
+          ],
+          [
+            "I said, \"You went once.\"",
+            "normal"
+          ],
+          [
+            "He said, \"I lifted weights.\"",
+            "normal"
+          ],
+          [
+            "I said, \"How heavy?\"",
+            "normal"
+          ],
+          [
+            "He said, \"The small ones.\"",
+            "normal"
+          ],
+          [
+            "I said, \"Your muscles need",
+            "punch"
+          ],
+          [
+            "more than one day.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j3",
+        "file": "vo/ep26/vo-j3.mp3",
+        "duration": 15.22,
+        "phrases": [
+          [
+            "Then he said, \"I am",
+            "normal"
+          ],
+          [
+            "starting a diet.\"",
+            "normal"
+          ],
+          [
+            "I said, \"What are you",
+            "normal"
+          ],
+          [
+            "cutting out?\" He said, \"Sugar.\"",
+            "normal"
+          ],
+          [
+            "I said, \"For how long?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Until Friday.\"",
+            "normal"
+          ],
+          [
+            "I said, \"It is Monday.",
+            "normal"
+          ],
+          [
+            "That is not a diet.",
+            "punch"
+          ],
+          [
+            "That is a countdown.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j4",
+        "file": "vo/ep26/vo-j4.mp3",
+        "duration": 14.6,
+        "phrases": [
+          [
+            "Then he hired a trainer.",
+            "normal"
+          ],
+          [
+            "The trainer said, \"Do ten",
+            "normal"
+          ],
+          [
+            "push-ups.\" My husband did two",
+            "normal"
+          ],
+          [
+            "and said, \"I am done.\"",
+            "normal"
+          ],
+          [
+            "The trainer said, \"That was",
+            "normal"
+          ],
+          [
+            "two.\" My husband said, \"Two",
+            "normal"
+          ],
+          [
+            "is my lucky number.",
+            "punch"
+          ],
+          [
+            "I will do them tomorrow.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "j5",
+        "file": "vo/ep26/vo-j5.mp3",
+        "duration": 16.98,
+        "phrases": [
+          [
+            "Then he got the bill",
+            "normal"
+          ],
+          [
+            "and said, \"The gym costs",
+            "normal"
+          ],
+          [
+            "fifty dollars a month.\"",
+            "normal"
+          ],
+          [
+            "I said, \"How many times",
+            "normal"
+          ],
+          [
+            "did you go?\"",
+            "normal"
+          ],
+          [
+            "He said, \"Three times.\"",
+            "normal"
+          ],
+          [
+            "I said, \"So each visit",
+            "normal"
+          ],
+          [
+            "cost you almost seventeen dollars.",
+            "normal"
+          ],
+          [
+            "The couch is free.",
+            "punch"
+          ],
+          [
+            "And it never judges you.\"",
+            "punch"
+          ]
+        ]
+      },
+      {
+        "name": "cta",
+        "file": "vo/ep26/vo-cta.mp3",
+        "duration": 5.06,
+        "phrases": [
+          [
+            "Which one is your husband?",
+            "cta"
+          ],
+          [
+            "Be honest. Drop a laughing",
+            "cta"
+          ],
+          [
+            "face if it is yours.",
+            "cta"
+          ]
+        ]
+      }
+    ]
+  }
+]
