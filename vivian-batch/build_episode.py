@@ -3,9 +3,10 @@
 Same template as episode 20 (local v2, frame-QC passed):
   90.00s, 1080x1920, 24fps, H.264+AAC, Aria VO in 7 segments, running-text ASS
   boxes slide-up+fade, punchlines YELLOW (&H0000FFFF - v1 bug was cyan &H00F2E13C),
-  badge top WITHOUT any Vivian watermark, joke counter top, Twemoji 1F602 emoji
-  (pre-rendered transparent PNGs - PIL convert('RGBA'); ffmpeg scale flattens
-  palette transparency to a green square, v1 bug).
+  badge top WITHOUT any Vivian watermark, joke counter top, custom green-screen
+  emoticon videos (emo-c tears hook, emo-a/emo-c punchline pops, emo-b thumbs-up
+  CTA) chromakeyed with ffmpeg chromakey=0x00FF00:0.15:0.10 - the 0.10:0.05
+  setting left a visible green fringe, 0.15:0.10 removes it.
 Revisions vs ep20:
   - Badge reads only "STORYTELLING JOKES (NN)" - no "VIVIAN" anywhere.
   - Remotion "triggered" meme SFX at each joke-to-joke transition (4 per video),
@@ -14,7 +15,7 @@ Usage:
   python3 build_episode.py --ep 21 --work vivian-batch --out out/ep21.mp4
 Layout under --work:
   manifest.json, vo/epNN/vo-*.mp3, backgrounds/epNN.mp4,
-  assets/music.m4a, assets/triggered.wav, assets/emoji-300.png, assets/emoji-170.png
+  assets/music.m4a, assets/triggered.wav, assets/emoticons/emo-{a,b,c}*.mp4
 """
 import argparse, json, os, subprocess, sys
 
@@ -53,12 +54,10 @@ def main():
     if outro < 0.3:
         intro, gap_hook, gap_cta = 0.5, 0.3, 0.3
         outro = TOTAL - (intro + vo_total + gap_hook + gap_cta + 4 * JOKE_GAP)
-    if outro < 0.2:
-        outro = 0.2
-        total = intro + vo_total + gap_hook + gap_cta + 4 * JOKE_GAP + outro
-        print(f"WARNING: VO too long for 90.0s (vo_total={vo_total:.2f}); total extended to {total:.2f}s")
-    else:
-        total = TOTAL
+    if outro < 0.05:
+        outro = 0.05
+        print(f"WARNING: VO very long (vo_total={vo_total:.2f}); outro squeezed to {outro:.2f}s, total kept at {TOTAL:.2f}s")
+    total = TOTAL
     gaps = {"hook": gap_hook, "j1": JOKE_GAP, "j2": JOKE_GAP, "j3": JOKE_GAP,
             "j4": JOKE_GAP, "j5": gap_cta, "cta": 0.0}
     timeline = []
@@ -72,8 +71,9 @@ def main():
     bg = os.path.join(W, "backgrounds", f"ep{ep}.mp4")
     music = os.path.join(W, "assets", "music.m4a")
     trig = os.path.join(W, "assets", "triggered.wav")
-    emoji300 = os.path.join(W, "assets", "emoji-300.png")
-    emoji170 = os.path.join(W, "assets", "emoji-170.png")
+    emo_c = os.path.join(W, "assets", "emoticons", "emo-c-tears.mp4")
+    emo_a = os.path.join(W, "assets", "emoticons", "emo-a-haha.mp4")
+    emo_b = os.path.join(W, "assets", "emoticons", "emo-b-thumbsup.mp4")
     ass_path = os.path.join(os.path.dirname(a.out) or ".", f"ep{ep}.ass")
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 
@@ -134,21 +134,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     print("triggered SFX at:", [round(x, 2) for x in trig_times])
 
     # ---- ffmpeg ----
-    # inputs: 0=bg, 1..7=VO, 8=music, 9..12=triggered, 13=emoji300, 14..=emoji170
+    # inputs: 0=bg(loop 13x), 1..7=VO, 8=music, 9..12=triggered,
+    #         13=emo-c hook (loop), 14..18=punchline pops alt emo-a/emo-c (loop),
+    #         19=emo-b CTA (loop). Emoticon inputs carry AAC audio - never mapped.
     cmd = ["ffmpeg", "-y", "-stream_loop", "13", "-i", bg]
     for n in SEG_ORDER:
         cmd += ["-i", os.path.join(W, "vo", f"ep{ep}", segs[n]["file"].split("/")[-1])]
     cmd += ["-i", music]
     for _ in range(4):
         cmd += ["-i", trig]
-    cmd += ["-i", emoji300]
-    for _ in punch_times:
-        cmd += ["-i", emoji170]
+    cmd += ["-stream_loop", "-1", "-i", emo_c]
+    for k in range(len(punch_times)):
+        cmd += ["-stream_loop", "-1", "-i", emo_a if k % 2 == 0 else emo_c]
+    cmd += ["-stream_loop", "-1", "-i", emo_b]
 
     nseg = len(SEG_ORDER)
     mi = 1 + nseg            # music input index
     ti = mi + 1              # first triggered input index
-    ei = ti + 4              # emoji300 input index
+    ei = ti + 4              # emo-c hook input index
+    cta_start = seg_start["cta"]
 
     # VO mix
     adelay = [f"[{i+1}:a]adelay={int(seg_start[n]*1000)}|{int(seg_start[n]*1000)}[vo{i}]"
@@ -167,12 +171,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     steps = [f"[0:v]trim=0:{total},setpts=PTS-STARTPTS,fps=24,format=yuv420p[v0]"]
     steps.append(f"[v0]subtitles={ass_path}[vsub]")
     vlabel = "vsub"
-    steps.append(f"[{vlabel}][{ei}:v]overlay=x=(W-w)/2:y='240-26*abs(sin(2*PI*t*1.6))':enable='between(t,0,6)'[vhook]")
+    # hook: emo-c (tears of joy), 300px, bouncing, 0-6s
+    steps.append(f"[{ei}:v]scale=300:300,chromakey=0x00FF00:0.15:0.10,fps=24[emoh]")
+    steps.append(f"[{vlabel}][emoh]overlay=x=(W-w)/2:y='240-26*abs(sin(2*PI*t*1.6))':enable='between(t,0,6)'[vhook]")
     vlabel = "vhook"
+    # punchline pops: alternate emo-a (HAHA) / emo-c (tears), 170px, bottom-right, 1.4s
     for k, pt in enumerate(punch_times):
-        ein = ei + 1 + k
-        steps.append(f"[{vlabel}][{ein}:v]overlay=x=W-w-60:y=1450:enable='between(t,{pt:.2f},{pt+1.4:.2f})'[vp{k}]")
+        steps.append(f"[{ei+1+k}:v]scale=170:170,chromakey=0x00FF00:0.15:0.10,fps=24[emp{k}]")
+        steps.append(f"[{vlabel}][emp{k}]overlay=x=W-w-60:y=1450:enable='between(t,{pt:.2f},{pt+1.4:.2f})'[vp{k}]")
         vlabel = f"vp{k}"
+    # CTA / end: emo-b thumbs-up, 220px, bottom-right, for the whole CTA segment
+    steps.append(f"[{ei+1+len(punch_times)}:v]scale=220:220,chromakey=0x00FF00:0.15:0.10,fps=24[emocta]")
+    steps.append(f"[{vlabel}][emocta]overlay=x=W-w-80:y=1420:enable='between(t,{cta_start:.2f},{total:.2f})'[vcta]")
+    vlabel = "vcta"
     filter_complex = ";".join(steps) + ";" + vo_mix + ";" + tr_mix + ";" + music_chain + ";" + audio_mix
 
     cmd += ["-filter_complex", filter_complex,
